@@ -1,0 +1,25 @@
+{
+  "name": "apick-closed-business-tracker",
+  "version": "1.0.0",
+  "description": "폐업 사업체 추적 — 지역·업종별 폐업 사업체를 조회해 상권 이탈 현황을 표로 정리합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "closed-business-tracker": "bin/closed-business-tracker.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/closed-business-tracker.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "lead",
+    "business"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

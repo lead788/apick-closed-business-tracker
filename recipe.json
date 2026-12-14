@@ -1,0 +1,98 @@
+{
+  "id": "apick-closed-business-tracker",
+  "bin": "closed-business-tracker",
+  "title": "폐업 사업체 추적",
+  "description": "지역·업종별 폐업 사업체를 조회해 상권 이탈 현황을 표로 정리합니다.",
+  "usage": "",
+  "input": {
+    "type": "none"
+  },
+  "options": [
+    {
+      "name": "sido",
+      "help": "시·도 (예: 서울특별시)"
+    },
+    {
+      "name": "sigungu",
+      "help": "시·군·구"
+    },
+    {
+      "name": "keyword",
+      "help": "상호·업종 검색어"
+    },
+    {
+      "name": "page",
+      "help": "쪽 번호",
+      "default": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/biz_search_closed",
+      "params": {
+        "keyword": "{opt.keyword}",
+        "sido": "{opt.sido}",
+        "sigungu": "{opt.sigungu}",
+        "page": "{opt.page}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "상호",
+      "path": [
+        "name"
+      ]
+    },
+    {
+      "name": "사업자번호",
+      "path": [
+        "biz_no"
+      ]
+    },
+    {
+      "name": "대표",
+      "path": [
+        "ceo_name"
+      ]
+    },
+    {
+      "name": "주소",
+      "path": [
+        "addr"
+      ]
+    },
+    {
+      "name": "업종",
+      "path": [
+        "industry_name"
+      ]
+    },
+    {
+      "name": "상태",
+      "path": [
+        "status_label"
+      ]
+    },
+    {
+      "name": "설립",
+      "path": [
+        "founded_at"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "items"
+    ]
+  },
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "업종",
+      "title": "업종별 폐업"
+    }
+  ],
+  "noInputColumn": true
+}
